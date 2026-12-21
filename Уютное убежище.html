@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уютное убежище</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cormorant Garamond for cozy headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Базовые стили и переменные теплой закатной палитры */
+        :root {
+            --accent: #f5a65b;
+            --accent-hover: #ffb875;
+            --glass-bg: rgba(34, 19, 13, 0.58);
+            --glass-border: rgba(245, 166, 91, 0.22);
+            --glass-bg-strong: rgba(26, 14, 9, 0.78);
+            --text-main: #fdf4e7;
+            --text-muted: #d8c2ab;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #1a0f0a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-cozy {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Полноэкранный фон с изображением 1797862923971.jpg.webp */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.8s ease, filter 0.6s ease;
+        }
+
+        /* Мягкое затемнение для читаемости текста без потери красоты заката */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, rgba(25, 13, 9, 0.12) 0%, rgba(20, 10, 6, 0.45) 100%),
+                        linear-gradient(to bottom, rgba(20, 10, 6, 0.25) 0%, rgba(20, 10, 6, 0.08) 50%, rgba(20, 10, 6, 0.55) 100%);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism карточки */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 224, 190, 0.12);
+        }
+
+        .glass-strong {
+            background: var(--glass-bg-strong);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 190, 0.15);
+        }
+
+        /* Акцентные кнопки */
+        .btn-accent {
+            background: linear-gradient(135deg, #f5a65b 0%, #d97e38 100%);
+            color: #1f110a;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(245, 166, 91, 0.3);
+        }
+
+        .btn-accent:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(245, 166, 91, 0.45);
+        }
+
+        .btn-accent:active {
+            transform: translateY(0);
+        }
+
+        /* Активная вкладка навигации */
+        .nav-item {
+            transition: all 0.25s ease;
+            color: var(--text-muted);
+        }
+
+        .nav-item:hover {
+            color: var(--text-main);
+            background: rgba(245, 166, 91, 0.12);
+        }
+
+        .nav-item.active {
+            color: #1f110a;
+            background: var(--accent);
+            font-weight: 600;
+            box-shadow: 0 2px 12px rgba(245, 166, 91, 0.4);
+        }
+
+        /* Плавная смена разделов */
+        .section-panel {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Кастомный ползунок громкости */
+        input[type="range"].cozy-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 224, 190, 0.2);
+            border-radius: 999px;
+            outline: none;
+        }
+
+        input[type="range"].cozy-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(245, 166, 91, 0.6);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].cozy-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 166, 91, 0.3);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 166, 91, 0.55);
+        }
+
+        /* Экран блокировки */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(18, 9, 5, 0.65);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .lock-screen.hidden-lock {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid rgba(245, 166, 91, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .pin-dot.filled {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 12px rgba(245, 166, 91, 0.7);
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-6px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Полноэкранное фоновое изображение 1797862923971.jpg.webp -->
+    <div class="bg-layer">
+        <img id="bgImage" src="1797862923971.jpg.webp" alt="Уютная комната с видом на закат у океана" onerror="this.src='https://placehold.co/1920x1080/2a1610/f5a65b?text=1797862923971.jpg.webp'">
+    </div>
+    <div class="bg-overlay"></div>
+
+    <!-- Уведомления (Toast вместо alert) -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Экран блокировки (Режим приватности / PIN-код) -->
+    <div id="lockScreen" class="lock-screen hidden-lock px-4">
+        <div class="glass-strong rounded-3xl p-8 w-full max-w-sm text-center">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#f5a65b]/15 border border-[#f5a65b]/30 flex items-center justify-center text-[#f5a65b]">
+                <i class="ph-fill ph-lock-key text-3xl"></i>
+            </div>
+            <h2 class="font-serif-cozy text-3xl font-semibold text-[#fdf4e7] mb-1">Режим приватности</h2>
+            <p id="lockSubtitle" class="text-sm text-[#d8c2ab] mb-6">Введите 4-значный PIN-код</p>
+
+            <!-- Индикаторы PIN -->
+            <div id="pinDots" class="flex justify-center gap-4 mb-6">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+            </div>
+
+            <!-- Цифровая клавиатура -->
+            <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto mb-5">
+                <button onclick="enterPinDigit('1')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">1</button>
+                <button onclick="enterPinDigit('2')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">2</button>
+                <button onclick="enterPinDigit('3')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">3</button>
+                <button onclick="enterPinDigit('4')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">4</button>
+                <button onclick="enterPinDigit('5')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">5</button>
+                <button onclick="enterPinDigit('6')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">6</button>
+                <button onclick="enterPinDigit('7')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">7</button>
+                <button onclick="enterPinDigit('8')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">8</button>
+                <button onclick="enterPinDigit('9')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">9</button>
+                <button onclick="clearPin()" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-sm text-[#d8c2ab] transition active:scale-95">Сброс</button>
+                <button onclick="enterPinDigit('0')" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 text-xl font-medium transition active:scale-95">0</button>
+                <button onclick="deletePinDigit()" class="h-14 rounded-2xl glass hover:bg-[#f5a65b]/20 flex items-center justify-center transition active:scale-95">
+                    <i class="ph ph-backspace text-xl text-[#d8c2ab]"></i>
+                </button>
+            </div>
+            <p id="lockError" class="text-xs text-rose-300 h-4"></p>
+        </div>
+    </div>
+
+    <!-- Верхняя панель -->
+    <header class="w-full px-4 sm:px-8 pt-5 flex items-center justify-between z-20">
+        <div class="glass px-4 py-2 rounded-full flex items-center gap-2.5">
+            <i class="ph-fill ph-sun-horizon text-[#f5a65b] text-xl"></i>
+            <span id="headerSiteTitle" class="font-serif-cozy text-lg sm:text-xl font-semibold tracking-wide">Уютное убежище</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Индикатор активного звука -->
+            <button id="quickAudioBtn" onclick="switchSection('atmosphere')" class="hidden glass px-3 py-2 rounded-full items-center gap-2 text-xs text-[#f5a65b] hover:bg-[#f5a65b]/15 transition" title="Фоновый звук активен">
+                <i class="ph-fill ph-waveform animate-pulse"></i>
+                <span class="hidden sm:inline">Звук вкл</span>
+            </button>
+
+            <!-- Кнопка замка (режим приватности) -->
+            <button onclick="lockApp()" class="glass p-2.5 sm:px-4 sm:py-2 rounded-full flex items-center gap-2 text-sm hover:bg-[#f5a65b]/20 hover:text-[#f5a65b] transition active:scale-95" title="Заблокировать сайт">
+                <i class="ph-fill ph-lock-key text-lg text-[#f5a65b]"></i>
+                <span class="hidden sm:inline font-medium">Приватность</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="flex-1 flex flex-col justify-center w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 z-10">
+
+        <!-- 1. ГЛАВНАЯ (минимализм, чтобы было видно 1797862923971.jpg.webp) -->
+        <section id="section-home" class="section-panel flex flex-col items-center justify-center text-center min-h-[58vh]">
+            <div class="glass px-8 sm:px-12 py-8 sm:py-10 rounded-[2rem] max-w-2xl">
+                <div id="liveDate" class="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#f5a65b] font-medium mb-2"></div>
+                <div id="liveClock" class="text-6xl sm:text-8xl font-light tracking-tight text-[#fdf4e7] leading-none mb-4 tabular-nums drop-shadow-lg">00:00</div>
+                <h1 id="greetingText" class="font-serif-cozy text-2xl sm:text-4xl font-medium text-[#fdf4e7]/95 italic">
+                    Добрый вечер, добро пожаловать домой
+                </h1>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                    <button onclick="switchSection('notes')" class="btn-accent px-5 py-2.5 rounded-full text-sm flex items-center gap-2">
+                        <i class="ph-fill ph-notebook"></i>
+                        Открыть дневник
+                    </button>
+                    <button onclick="switchSection('atmosphere')" class="glass px-5 py-2.5 rounded-full text-sm hover:bg-[#f5a65b]/20 transition flex items-center gap-2">
+                        <i class="ph-fill ph-waves text-[#f5a65b]"></i>
+                        Включить шум океана
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ЗАМЕТКИ (Личный дневник) -->
+        <section id="section-notes" class="section-panel hidden w-full">
+            <div class="glass-strong rounded-3xl p-5 sm:p-8 max-h-[72vh] flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[#f5a65b]/20">
+                    <div>
+                        <h2 class="font-serif-cozy text-3xl font-semibold">Личный дневник</h2>
+                        <p class="text-sm text-[#d8c2ab]">Ваши мысли, сохранённые только на этом устройстве</p>
+                    </div>
+                    <button onclick="openNoteEditor()" class="btn-accent px-4 py-2.5 rounded-full text-sm flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-plus"></i> Новая запись
+                    </button>
+                </div>
+
+                <!-- Редактор заметки (скрыт по умолчанию) -->
+                <div id="noteEditor" class="hidden glass rounded-2xl p-4 sm:p-5 mb-5 border border-[#f5a65b]/35">
+                    <input type="hidden" id="noteEditId">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-3">
+                        <input id="noteTitleInput" type="text" placeholder="Заголовок записи..." class="flex-1 bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-2.5 text-sm text-[#fdf4e7] placeholder-[#d8c2ab]/60 focus:outline-none focus:border-[#f5a65b]">
+                        <select id="noteMoodInput" class="bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-2.5 text-sm text-[#fdf4e7] focus:outline-none focus:border-[#f5a65b]">
+                            <option value="🌅 Спокойствие">🌅 Спокойствие</option>
+                            <option value="✨ Вдохновение">✨ Вдохновение</option>
+                            <option value="☕ Уют">☕ Уют</option>
+                            <option value="🌙 Раздумья">🌙 Раздумья</option>
+                            <option value="❤️ Радость">❤️ Радость</option>
+                            <option value="🌧️ Грусть">🌧️ Грусть</option>
+                        </select>
+                    </div>
+                    <textarea id="noteContentInput" rows="4" placeholder="Напишите всё, что у вас на душе..." class="w-full bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-3 text-sm text-[#fdf4e7] placeholder-[#d8c2ab]/60 focus:outline-none focus:border-[#f5a65b] resize-none mb-3"></textarea>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="closeNoteEditor()" class="glass px-4 py-2 rounded-xl text-sm hover:bg-white/10 transition">Отмена</button>
+                        <button onclick="saveNote()" class="btn-accent px-5 py-2 rounded-xl text-sm">Сохранить</button>
+                    </div>
+                </div>
+
+                <!-- Список заметок -->
+                <div id="notesList" class="overflow-y-auto pr-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Карточки рендерятся JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ЗАДАЧИ -->
+        <section id="section-tasks" class="section-panel hidden w-full max-w-2xl mx-auto">
+            <div class="glass-strong rounded-3xl p-5 sm:p-8 max-h-[72vh] flex flex-col">
+                <div class="flex items-center justify-between mb-5 pb-4 border-b border-[#f5a65b]/20">
+                    <div>
+                        <h2 class="font-serif-cozy text-3xl font-semibold">Мои задачи</h2>
+                        <p id="tasksCounter" class="text-sm text-[#d8c2ab]">0 активных дел</p>
+                    </div>
+                    <button onclick="clearCompletedTasks()" class="text-xs text-[#d8c2ab] hover:text-[#f5a65b] transition underline underline-offset-4">
+                        Очистить выполненные
+                    </button>
+                </div>
+
+                <!-- Добавление задачи -->
+                <form onsubmit="addTask(event)" class="flex gap-2 mb-5">
+                    <input id="taskInput" type="text" placeholder="Что нужно сделать сегодня?" class="flex-1 bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-3 text-sm text-[#fdf4e7] placeholder-[#d8c2ab]/60 focus:outline-none focus:border-[#f5a65b]">
+                    <button type="submit" class="btn-accent px-5 py-3 rounded-xl text-sm flex items-center gap-1.5 shrink-0">
+                        <i class="ph-bold ph-plus"></i> Добавить
+                    </button>
+                </form>
+
+                <!-- Список задач -->
+                <div id="tasksList" class="overflow-y-auto pr-1 flex flex-col gap-2.5">
+                    <!-- Задачи рендерятся JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. АТМОСФЕРА (Web Audio API генератор) -->
+        <section id="section-atmosphere" class="section-panel hidden w-full max-w-3xl mx-auto">
+            <div class="glass-strong rounded-3xl p-5 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-[#f5a65b]/20">
+                    <h2 class="font-serif-cozy text-3xl font-semibold">Атмосфера уюта</h2>
+                    <p class="text-sm text-[#d8c2ab]">Генератор фоновых звуков природы в реальном времени</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Шум океана -->
+                    <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 border border-[#f5a65b]/20">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-[#f5a65b]/15 text-[#f5a65b] flex items-center justify-center">
+                                <i class="ph-fill ph-waves text-2xl"></i>
+                            </div>
+                            <button id="toggle-ocean" onclick="toggleSound('ocean')" class="px-3.5 py-1.5 rounded-full text-xs font-medium glass hover:bg-[#f5a65b]/20 transition">
+                                Включить
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-base mb-0.5">Шум океана</h3>
+                            <p class="text-xs text-[#d8c2ab]">Мягкий прибой за окном</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph ph-speaker-low text-sm text-[#d8c2ab]"></i>
+                            <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setVolume('ocean', this.value)" class="cozy-slider">
+                        </div>
+                    </div>
+
+                    <!-- Легкий ветер -->
+                    <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 border border-[#f5a65b]/20">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-[#f5a65b]/15 text-[#f5a65b] flex items-center justify-center">
+                                <i class="ph-fill ph-wind text-2xl"></i>
+                            </div>
+                            <button id="toggle-wind" onclick="toggleSound('wind')" class="px-3.5 py-1.5 rounded-full text-xs font-medium glass hover:bg-[#f5a65b]/20 transition">
+                                Включить
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-base mb-0.5">Лёгкий ветер</h3>
+                            <p class="text-xs text-[#d8c2ab]">Шелест тёплого бриза</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph ph-speaker-low text-sm text-[#d8c2ab]"></i>
+                            <input type="range" min="0" max="1" step="0.01" value="0.4" oninput="setVolume('wind', this.value)" class="cozy-slider">
+                        </div>
+                    </div>
+
+                    <!-- Треск костра -->
+                    <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 border border-[#f5a65b]/20">
+                        <div class="flex items-center justify-between">
+                            <div class="w-11 h-11 rounded-xl bg-[#f5a65b]/15 text-[#f5a65b] flex items-center justify-center">
+                                <i class="ph-fill ph-fire text-2xl"></i>
+                            </div>
+                            <button id="toggle-fire" onclick="toggleSound('fire')" class="px-3.5 py-1.5 rounded-full text-xs font-medium glass hover:bg-[#f5a65b]/20 transition">
+                                Включить
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-base mb-0.5">Треск костра</h3>
+                            <p class="text-xs text-[#d8c2ab]">Тёплые искорки и уют</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="ph ph-speaker-low text-sm text-[#d8c2ab]"></i>
+                            <input type="range" min="0" max="1" step="0.01" value="0.45" oninput="setVolume('fire', this.value)" class="cozy-slider">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. НАСТРОЙКИ -->
+        <section id="section-settings" class="section-panel hidden w-full max-w-2xl mx-auto">
+            <div class="glass-strong rounded-3xl p-5 sm:p-8 max-h-[72vh] overflow-y-auto">
+                <div class="mb-6 pb-4 border-b border-[#f5a65b]/20">
+                    <h2 class="font-serif-cozy text-3xl font-semibold">Настройки убежища</h2>
+                    <p class="text-sm text-[#d8c2ab]">Персонализация и защита приватности</p>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Название сайта -->
+                    <div>
+                        <label class="block text-sm font-medium text-[#d8c2ab] mb-1.5">Название сайта</label>
+                        <input id="settingSiteTitle" type="text" class="w-full bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-2.5 text-sm text-[#fdf4e7] focus:outline-none focus:border-[#f5a65b]">
+                    </div>
+
+                    <!-- Имя пользователя -->
+                    <div>
+                        <label class="block text-sm font-medium text-[#d8c2ab] mb-1.5">Ваше имя (для приветствия)</label>
+                        <input id="settingUserName" type="text" placeholder="Например, Алина" class="w-full bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-2.5 text-sm text-[#fdf4e7] focus:outline-none focus:border-[#f5a65b]">
+                    </div>
+
+                    <button onclick="saveGeneralSettings()" class="btn-accent px-5 py-2.5 rounded-xl text-sm">
+                        Сохранить настройки
+                    </button>
+
+                    <hr class="border-[#f5a65b]/20 my-4">
+
+                    <!-- PIN-код приватности -->
+                    <div>
+                        <h3 class="text-lg font-medium mb-1">Блокировка PIN-кодом</h3>
+                        <p class="text-xs text-[#d8c2ab] mb-3" id="pinStatusText">PIN-код ещё не установлен.</p>
+                        <div class="flex flex-wrap gap-3 items-center">
+                            <input id="settingPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4 цифры" class="w-32 bg-[#160c07]/60 border border-[#f5a65b]/25 rounded-xl px-4 py-2.5 text-center tracking-[0.35em] text-sm text-[#fdf4e7] focus:outline-none focus:border-[#f5a65b]">
+                            <button onclick="savePin()" class="btn-accent px-4 py-2.5 rounded-xl text-sm">Установить PIN</button>
+                            <button onclick="removePin()" class="glass px-4 py-2.5 rounded-xl text-sm text-rose-300 hover:bg-rose-500/20 transition">Сбросить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Нижнее навигационное меню (стильный glassmorphism док) -->
+    <nav class="w-full px-4 pb-5 flex justify-center z-20">
+        <div class="glass px-2.5 py-2 rounded-full flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full">
+            <button onclick="switchSection('home')" data-nav="home" class="nav-item active px-3.5 sm:px-5 py-2 rounded-full text-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="ph-fill ph-house text-base"></i>
+                <span class="hidden sm:inline">Главная</span>
+            </button>
+            <button onclick="switchSection('notes')" data-nav="notes" class="nav-item px-3.5 sm:px-5 py-2 rounded-full text-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="ph-fill ph-notebook text-base"></i>
+                <span class="hidden sm:inline">Заметки</span>
+            </button>
+            <button onclick="switchSection('tasks')" data-nav="tasks" class="nav-item px-3.5 sm:px-5 py-2 rounded-full text-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="ph-fill ph-check-square text-base"></i>
+                <span class="hidden sm:inline">Задачи</span>
+            </button>
+            <button onclick="switchSection('atmosphere')" data-nav="atmosphere" class="nav-item px-3.5 sm:px-5 py-2 rounded-full text-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="ph-fill ph-waves text-base"></i>
+                <span class="hidden sm:inline">Атмосфера</span>
+            </button>
+            <button onclick="switchSection('settings')" data-nav="settings" class="nav-item px-3.5 sm:px-5 py-2 rounded-full text-sm flex items-center gap-2 whitespace-nowrap">
+                <i class="ph-fill ph-gear text-base"></i>
+                <span class="hidden sm:inline">Настройки</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        /* =========================================================
+           1. СОСТОЯНИЕ И LOCALSTORAGE
+        ========================================================= */
+        const STORAGE_KEYS = {
+            settings: 'cozy_sanctuary_settings',
+            notes: 'cozy_sanctuary_notes',
+            tasks: 'cozy_sanctuary_tasks'
+        };
+
+        let settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings)) || {
+            siteTitle: 'Уютное убежище',
+            userName: '',
+            pin: ''
+        };
+
+        let notes = JSON.parse(localStorage.getItem(STORAGE_KEYS.notes)) || [
+            {
+                id: Date.now(),
+                title: 'Первый вечер в убежище',
+                mood: '🌅 Спокойствие',
+                content: 'Как же приятно просто посидеть в тишине, посмотреть на закат над океаном и никуда не спешить.',
+                date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+            }
+        ];
+
+        let tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks)) || [
+            { id: 1, text: 'Заварить тёплый чай', done: true },
+            { id: 2, text: 'Записать пару мыслей в дневник', done: false }
+        ];
+
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        /* =========================================================
+           2. УВЕДОМЛЕНИЯ (TOAST)
+        ========================================================= */
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'glass-strong px-4 py-2.5 rounded-2xl text-sm text-[#fdf4e7] border border-[#f5a65b]/40 shadow-lg flex items-center gap-2 transition-all duration-300';
+            toast.innerHTML = `<i class="ph-fill ph-sparkle text-[#f5a65b]"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /* =========================================================
+           3. ЧАСЫ, ДАТА И ПРИВЕТСТВИЕ
+        ========================================================= */
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const clockEl = document.getElementById('liveClock');
+            const dateEl = document.getElementById('liveDate');
+            const greetingEl = document.getElementById('greetingText');
+
+            clockEl.textContent = `${String(hours).padStart(2, '0')}:${minutes}`;
+            dateEl.textContent = now.toLocaleDateString('ru-RU', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+
+            let greet = 'Добрый вечер';
+            if (hours >= 5 && hours < 12) greet = 'Доброе утро';
+            else if (hours >= 12 && hours < 17) greet = 'Добрый день';
+            else if (hours >= 17 && hours < 23) greet = 'Добрый вечер';
+            else greet = 'Доброй ночи';
+
+            const namePart = settings.userName ? `, ${settings.userName}` : '';
+            greetingEl.textContent = `${greet}${namePart}, добро пожаловать домой`;
+        }
+
+        /* =========================================================
+           4. НАВИГАЦИЯ МЕЖДУ РАЗДЕЛАМИ
+        ========================================================= */
+        function switchSection(sectionName) {
+            document.querySelectorAll('.section-panel').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`section-${sectionName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.nav === sectionName);
+            });
+        }
+
+        /* =========================================================
+           5. ЗАМЕТКИ (ЛИЧНЫЙ ДНЕВНИК)
+        ========================================================= */
+        function renderNotes() {
+            const list = document.getElementById('notesList');
+            if (notes.length === 0) {
+                list.innerHTML = `<div class="col-span-full text-center py-10 text-[#d8c2ab] text-sm">Пока записей нет. Нажмите «Новая запись», чтобы начать дневник.</div>`;
+                return;
+            }
+            list.innerHTML = notes.map(note => `
+                <article class="glass rounded-2xl p-4 flex flex-col justify-between gap-3 border border-[#f5a65b]/15 hover:border-[#f5a65b]/40 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#f5a65b]/15 text-[#f5a65b]">${note.mood}</span>
+                            <span class="text-[11px] text-[#d8c2ab]">${note.date}</span>
+                        </div>
+                        <h3 class="font-serif-cozy text-xl font-semibold text-[#fdf4e7] mb-1">${escapeHtml(note.title)}</h3>
+                        <p class="text-sm text-[#d8c2ab] whitespace-pre-line leading-relaxed">${escapeHtml(note.content)}</p>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2 border-t border-white/5">
+                        <button onclick="openNoteEditor(${note.id})" class="p-1.5 rounded-lg hover:bg-[#f5a65b]/20 text-[#d8c2ab] hover:text-[#f5a65b] transition" title="Редактировать">
+                            <i class="ph ph-pencil-simple text-base"></i>
+                        </button>
+                        <button onclick="deleteNote(${note.id})" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-[#d8c2ab] hover:text-rose-300 transition" title="Удалить">
+                            <i class="ph ph-trash text-base"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openNoteEditor(id = null) {
+            const editor = document.getElementById('noteEditor');
+            editor.classList.remove('hidden');
+            if (id) {
+                const note = notes.find(n => n.id === id);
+                document.getElementById('noteEditId').value = note.id;
+                document.getElementById('noteTitleInput').value = note.title;
+                document.getElementById('noteMoodInput').value = note.mood;
+                document.getElementById('noteContentInput').value = note.content;
+            } else {
+                document.getElementById('noteEditId').value = '';
+                document.getElementById('noteTitleInput').value = '';
+                document.getElementById('noteContentInput').value = '';
+            }
+            document.getElementById('noteTitleInput').focus();
+        }
+
+        function closeNoteEditor() {
+            document.getElementById('noteEditor').classList.add('hidden');
+        }
+
+        function saveNote() {
+            const id = document.getElementById('noteEditId').value;
+            const title = document.getElementById('noteTitleInput').value.trim() || 'Без заголовка';
+            const mood = document.getElementById('noteMoodInput').value;
+            const content = document.getElementById('noteContentInput').value.trim();
+
+            if (!content) {
+                showToast('Напишите текст заметки');
+                return;
+            }
+
+            if (id) {
+                const idx = notes.findIndex(n => n.id === Number(id));
+                if (idx !== -1) {
+                    notes[idx].title = title;
+                    notes[idx].mood = mood;
+                    notes[idx].content = content;
+                }
+                showToast('Запись обновлена');
+            } else {
+                notes.unshift({
+                    id: Date.now(),
+                    title,
+                    mood,
+                    content,
+                    date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+                });
+                showToast('Запись сохранена в дневник');
+            }
+
+            saveData(STORAGE_KEYS.notes, notes);
+            renderNotes();
+            closeNoteEditor();
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(n => n.id !== id);
+            saveData(STORAGE_KEYS.notes, notes);
+            renderNotes();
+            showToast('Запись удалена');
+        }
+
+        /* =========================================================
+           6. ЗАДАЧИ
+        ========================================================= */
+        function renderTasks() {
+            const list = document.getElementById('tasksList');
+            const counter = document.getElementById('tasksCounter');
+            const activeCount = tasks.filter(t => !t.done).length;
+            counter.textContent = `${activeCount} ${activeCount === 1 ? 'активное дело' : (activeCount >= 2 && activeCount <= 4 ? 'активных дела' : 'активных дел')}`;
+
+            if (tasks.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-[#d8c2ab] text-sm">Список дел пуст. Можно просто отдохнуть.</div>`;
+                return;
+            }
+
+            list.innerHTML = tasks.map(task => `
+                <div class="glass rounded-xl px-4 py-3 flex items-center justify-between gap-3 border border-[#f5a65b]/15 hover:border-[#f5a65b]/35 transition">
+                    <button onclick="toggleTask(${task.id})" class="flex items-center gap-3 text-left flex-1">
+                        <span class="w-5 h-5 rounded-md border ${task.done ? 'bg-[#f5a65b] border-[#f5a65b] text-[#1f110a]' : 'border-[#f5a65b]/50'} flex items-center justify-center shrink-0 transition">
+                            ${task.done ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                        </span>
+                        <span class="text-sm ${task.done ? 'line-through text-[#d8c2ab]/60' : 'text-[#fdf4e7]'}">${escapeHtml(task.text)}</span>
+                    </button>
+                    <button onclick="deleteTask(${task.id})" class="text-[#d8c2ab]/70 hover:text-rose-300 transition p-1">
+                        <i class="ph ph-x text-base"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            if (!text) return;
+            tasks.unshift({ id: Date.now(), text, done: false });
+            input.value = '';
+            saveData(STORAGE_KEYS.tasks, tasks);
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) task.done = !task.done;
+            saveData(STORAGE_KEYS.tasks, tasks);
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveData(STORAGE_KEYS.tasks, tasks);
+            renderTasks();
+        }
+
+        function clearCompletedTasks() {
+            tasks = tasks.filter(t => !t.done);
+            saveData(STORAGE_KEYS.tasks, tasks);
+            renderTasks();
+        }
+
+        /* =========================================================
+           7. АТМОСФЕРА (WEB AUDIO API)
+        ========================================================= */
+        let audioCtx = null;
+        const soundNodes = {
+            ocean: { playing: false, gain: null, volume: 0.5, stop: null },
+            wind: { playing: false, gain: null, volume: 0.4, stop: null },
+            fire: { playing: false, gain: null, volume: 0.45, stop: null }
+        };
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function createNoiseBuffer(seconds = 2) {
+            const bufferSize = audioCtx.sampleRate * seconds;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            let lastOut = 0.0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                data[i] = (lastOut + (0.02 * white)) / 1.02;
+                lastOut = data[i];
+                data[i] *= 3.5;
+            }
+            return buffer;
+        }
+
+        function toggleSound(type) {
+            ensureAudioCtx();
+            const node = soundNodes[type];
+            const btn = document.getElementById(`toggle-${type}`);
+
+            if (node.playing) {
+                if (node.stop) node.stop();
+                node.playing = false;
+                btn.textContent = 'Включить';
+                btn.classList.remove('btn-accent');
+                btn.classList.add('glass');
+            } else {
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.value = node.volume;
+                gainNode.connect(audioCtx.destination);
+                node.gain = gainNode;
+
+                const source = audioCtx.createBufferSource();
+                source.buffer = createNoiseBuffer(3);
+                source.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+
+                if (type === 'ocean') {
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 420;
+                    // Медленная волна (LFO)
+                    const lfo = audioCtx.createOscillator();
+                    const lfoGain = audioCtx.createGain();
+                    lfo.frequency.value = 0.14;
+                    lfoGain.gain.value = 240;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    lfo.start();
+
+                    source.connect(filter);
+                    filter.connect(gainNode);
+                    source.start();
+
+                    node.stop = () => {
+                        source.stop();
+                        lfo.stop();
+                        gainNode.disconnect();
+                    };
+                } else if (type === 'wind') {
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 520;
+                    filter.Q.value = 0.8;
+
+                    const lfo = audioCtx.createOscillator();
+                    const lfoGain = audioCtx.createGain();
+                    lfo.frequency.value = 0.22;
+                    lfoGain.gain.value = 180;
+                    lfo.connect(lfoGain);
+                    lfoGain.connect(filter.frequency);
+                    lfo.start();
+
+                    source.connect(filter);
+                    filter.connect(gainNode);
+                    source.start();
+
+                    node.stop = () => {
+                        source.stop();
+                        lfo.stop();
+                        gainNode.disconnect();
+                    };
+                } else if (type === 'fire') {
+                    filter.type = 'highpass';
+                    filter.frequency.value = 900;
+                    const crackleGain = audioCtx.createGain();
+                    crackleGain.gain.value = 0.25;
+
+                    source.connect(filter);
+                    filter.connect(crackleGain);
+                    crackleGain.connect(gainNode);
+                    source.start();
+
+                    // Имитация редких потрескиваний
+                    const interval = setInterval(() => {
+                        if (!node.playing) return;
+                        crackleGain.gain.setTargetAtTime(Math.random() > 0.72 ? 0.65 : 0.12, audioCtx.currentTime, 0.03);
+                    }, 180);
+
+                    node.stop = () => {
+                        clearInterval(interval);
+                        source.stop();
+                        gainNode.disconnect();
+                    };
+                }
+
+                node.playing = true;
+                btn.textContent = 'Пауза';
+                btn.classList.remove('glass');
+                btn.classList.add('btn-accent');
+            }
+
+            const anyPlaying = Object.values(soundNodes).some(s => s.playing);
+            const quickBtn = document.getElementById('quickAudioBtn');
+            quickBtn.classList.toggle('hidden', !anyPlaying);
+            quickBtn.classList.toggle('flex', anyPlaying);
+        }
+
+        function setVolume(type, val) {
+            soundNodes[type].volume = parseFloat(val);
+            if (soundNodes[type].gain) {
+                soundNodes[type].gain.gain.setTargetAtTime(soundNodes[type].volume, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        /* =========================================================
+           8. НАСТРОЙКИ И РЕЖИМ ПРИВАТНОСТИ (PIN)
+        ========================================================= */
+        function applySettings() {
+            document.title = settings.siteTitle;
+            document.getElementById('headerSiteTitle').textContent = settings.siteTitle;
+            document.getElementById('settingSiteTitle').value = settings.siteTitle;
+            document.getElementById('settingUserName').value = settings.userName;
+            document.getElementById('pinStatusText').textContent = settings.pin
+                ? 'PIN-код установлен. Кнопка замка закроет доступ к сайту.'
+                : 'PIN-код ещё не установлен (экран блокировки откроется по любому 4-значному коду или вы можете задать свой).';
+            updateClock();
+        }
+
+        function saveGeneralSettings() {
+            settings.siteTitle = document.getElementById('settingSiteTitle').value.trim() || 'Уютное убежище';
+            settings.userName = document.getElementById('settingUserName').value.trim();
+            saveData(STORAGE_KEYS.settings, settings);
+            applySettings();
+            showToast('Настройки сохранены');
+        }
+
+        function savePin() {
+            const val = document.getElementById('settingPinInput').value.trim();
+            if (!/^\d{4}$/.test(val)) {
+                showToast('PIN должен состоять ровно из 4 цифр');
+                return;
+            }
+            settings.pin = val;
+            document.getElementById('settingPinInput').value = '';
+            saveData(STORAGE_KEYS.settings, settings);
+            applySettings();
+            showToast('PIN-код успешно установлен');
+        }
+
+        function removePin() {
+            settings.pin = '';
+            saveData(STORAGE_KEYS.settings, settings);
+            applySettings();
+            showToast('PIN-код сброшен');
+        }
+
+        // Логика экрана блокировки
+        let enteredPin = '';
+
+        function lockApp() {
+            enteredPin = '';
+            updatePinDots();
+            document.getElementById('lockError').textContent = '';
+            document.getElementById('lockScreen').classList.remove('hidden-lock');
+        }
+
+        function unlockApp() {
+            document.getElementById('lockScreen').classList.add('hidden-lock');
+            enteredPin = '';
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pinDots .pin-dot');
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('filled', idx < enteredPin.length);
+            });
+        }
+
+        function enterPinDigit(digit) {
+            if (enteredPin.length >= 4) return;
+            enteredPin += digit;
+            updatePinDots();
+            document.getElementById('lockError').textContent = '';
+
+            if (enteredPin.length === 4) {
+                setTimeout(() => {
+                    if (!settings.pin || enteredPin === settings.pin) {
+                        unlockApp();
+                        showToast('Добро пожаловать обратно');
+                    } else {
+                        const dotsContainer = document.getElementById('pinDots');
+                        dotsContainer.classList.add('shake');
+                        document.getElementById('lockError').textContent = 'Неверный PIN-код';
+                        setTimeout(() => {
+                            dotsContainer.classList.remove('shake');
+                            enteredPin = '';
+                            updatePinDots();
+                        }, 450);
+                    }
+                }, 150);
+            }
+        }
+
+        function deletePinDigit() {
+            enteredPin = enteredPin.slice(0, -1);
+            updatePinDots();
+        }
+
+        function clearPin() {
+            enteredPin = '';
+            updatePinDots();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[m]);
+        }
+
+        /* =========================================================
+           9. ИНИЦИАЛИЗАЦИЯ
+        ========================================================= */
+        applySettings();
+        renderNotes();
+        renderTasks();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>

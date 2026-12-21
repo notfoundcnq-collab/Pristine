@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Уютное убежище</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #f5a65b;
+      --glass-bg: rgba(34, 19, 13, 0.58);
+      --glass-border: rgba(245, 166, 91, 0.24);
+      --text-main: #fdf4e7;
+      --text-muted: #d8c2ab;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100dvh;
+      background-color: #1a0f0a;
+      overflow-x: hidden;
+    }
+    .font-serif-cozy { font-family: 'Cormorant Garamond', serif; }
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.03);
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 50% 35%, rgba(26, 15, 10, 0.25), rgba(16, 9, 6, 0.72));
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer">
+    <img id="bgImage" src="./1797862923971.jpg" alt="Уютная комната на закате" />
+  </div>
+  <div class="bg-overlay"></div>
+
+  <!-- Экран PIN -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140b07]/85 backdrop-blur-md hidden">
+    <div class="glass rounded-3xl p-6 w-full max-w-xs text-center space-y-4">
+      <div class="text-xs uppercase tracking-[0.2em] text-[#f5a65b]">Приватный вход</div>
+      <div class="font-serif-cozy text-2xl">Введите PIN</div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+        class="w-full text-center text-2xl tracking-[0.5em] rounded-2xl bg-black/30 border border-white/15 py-3 outline-none focus:border-[#f5a65b]" />
+      <div id="pinError" class="text-xs text-amber-300 min-h-[1rem]"></div>
+      <button onclick="unlockPin()" class="w-full py-3 rounded-2xl bg-[#f5a65b] text-[#1a0f0a] font-medium">Войти</button>
+    </div>
+  </div>
+
+  <main class="min-h-dvh flex flex-col justify-between max-w-xl mx-auto px-4 py-6 gap-6">
+    <header class="flex items-center justify-between gap-2">
+      <div class="glass rounded-full px-4 py-2 text-sm flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#f5a65b]"></span>
+        <span>Уютное убежище</span>
+      </div>
+      <button onclick="openLock()" class="glass rounded-full px-3.5 py-2 text-xs text-[var(--text-muted)] hover:text-white">
+        PIN
+      </button>
+    </header>
+
+    <!-- Главная -->
+    <section id="tab-home" class="glass rounded-[2rem] p-6 sm:p-8 text-center space-y-5 my-auto">
+      <div id="liveDate" class="text-xs uppercase tracking-[0.2em] text-[#f5a65b]"></div>
+      <div id="liveClock" class="text-6xl sm:text-7xl font-light tracking-tight">00:00</div>
+      <p id="liveSubtitle" class="font-serif-cozy text-2xl sm:text-3xl text-[var(--text-main)]">
+        Доброй ночи, добро пожаловать домой
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+        <button onclick="switchTab('diary')" class="px-5 py-3 rounded-2xl bg-[#f5a65b] text-[#1a0f0a] font-medium">
+          Открыть дневник
+        </button>
+        <button id="oceanBtn" onclick="toggleOcean()" class="px-5 py-3 rounded-2xl glass hover:bg-white/10">
+          Включить шум океана
+        </button>
+      </div>
+    </section>
+
+    <!-- Дневник -->
+    <section id="tab-diary" class="glass rounded-[2rem] p-6 space-y-4 hidden my-auto">
+      <h2 class="font-serif-cozy text-3xl">Личный дневник</h2>
+      <div class="flex gap-2">
+        <input id="noteInput" type="text" placeholder="Короткая мысль вечера..."
+          class="flex-1 rounded-2xl bg-black/30 border border-white/15 px-4 py-3 outline-none focus:border-[#f5a65b]" />
+        <button onclick="addNote()" class="px-4 py-3 rounded-2xl bg-[#f5a65b] text-[#1a0f0a] font-medium">Сохранить</button>
+      </div>
+      <ul id="noteList" class="space-y-2 max-h-64 overflow-y-auto text-sm"></ul>
+    </section>
+
+    <!-- Задачи -->
+    <section id="tab-tasks" class="glass rounded-[2rem] p-6 space-y-4 hidden my-auto">
+      <h2 class="font-serif-cozy text-3xl">Тихие дела</h2>
+      <div class="flex gap-2">
+        <input id="taskInput" type="text" placeholder="Добавить задачу..."
+          class="flex-1 rounded-2xl bg-black/30 border border-white/15 px-4 py-3 outline-none focus:border-[#f5a65b]" />
+        <button onclick="addTask()" class="px-4 py-3 rounded-2xl bg-[#f5a65b] text-[#1a0f0a] font-medium">+</button>
+      </div>
+      <ul id="taskList" class="space-y-2 max-h-64 overflow-y-auto text-sm"></ul>
+    </section>
+
+    <!-- Настройки PIN -->
+    <section id="tab-settings" class="glass rounded-[2rem] p-6 space-y-4 hidden my-auto">
+      <h2 class="font-serif-cozy text-3xl">Приватность</h2>
+      <p class="text-sm text-[var(--text-muted)]">Задайте 4-значный PIN (оставьте пустым, чтобы отключить).</p>
+      <div class="flex gap-2">
+        <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Новый PIN"
+          class="flex-1 rounded-2xl bg-black/30 border border-white/15 px-4 py-3 outline-none focus:border-[#f5a65b]" />
+        <button onclick="savePin()" class="px-5 py-3 rounded-2xl bg-[#f5a65b] text-[#1a0f0a] font-medium">Сохранить</button>
+      </div>
+      <div id="pinSavedMsg" class="text-xs text-[#f5a65b]"></div>
+    </section>
+
+    <!-- Нижнее меню -->
+    <nav class="glass rounded-full p-1.5 grid grid-cols-4 gap-1 text-xs sm:text-sm">
+      <button onclick="switchTab('home')" data-tab="home" class="tab-btn py-2.5 rounded-full bg-[#f5a65b] text-[#1a0f0a] font-medium">Дом</button>
+      <button onclick="switchTab('diary')" data-tab="diary" class="tab-btn py-2.5 rounded-full text-[var(--text-muted)]">Дневник</button>
+      <button onclick="switchTab('tasks')" data-tab="tasks" class="tab-btn py-2.5 rounded-full text-[var(--text-muted)]">Дела</button>
+      <button onclick="switchTab('settings')" data-tab="settings" class="tab-btn py-2.5 rounded-full text-[var(--text-muted)]">PIN</button>
+    </nav>
+  </main>
+
+  <script>
+    const STORAGE = {
+      notes: 'sanctuary_notes_v1',
+      tasks: 'sanctuary_tasks_v1',
+      pin: 'sanctuary_pin_v1'
+    };
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent =
+        now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveDate').textContent =
+        now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function switchTab(name) {
+      ['home', 'diary', 'tasks', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.className = 'tab-btn py-2.5 rounded-full ' +
+          (active ? 'bg-[#f5a65b] text-[#1a0f0a] font-medium' : 'text-[var(--text-muted)]');
+      });
+    }
+
+    function loadList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+    }
+    function saveList(key, arr) {
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function renderNotes() {
+      const notes = loadList(STORAGE.notes);
+      const ul = document.getElementById('noteList');
+      ul.innerHTML = notes.map((n, i) => `
+        <li class="flex items-center justify-between gap-2 rounded-2xl bg-black/25 px-4 py-2.5">
+          <span>${escapeHtml(n)}</span>
+          <button onclick="removeNote(${i})" class="text-xs text-[var(--text-muted)]">×</button>
+        </li>
+      `).join('');
+    }
+    function addNote() {
+      const input = document.getElementById('noteInput');
+      const v = input.value.trim();
+      if (!v) return;
+      const notes = loadList(STORAGE.notes);
+      notes.unshift(v);
+      saveList(STORAGE.notes, notes);
+      input.value = '';
+      renderNotes();
+    }
+    function removeNote(i) {
+      const notes = loadList(STORAGE.notes);
+      notes.splice(i, 1);
+      saveList(STORAGE.notes, notes);
+      renderNotes();
+    }
+
+    function renderTasks() {
+      const tasks = loadList(STORAGE.tasks);
+      const ul = document.getElementById('taskList');
+      ul.innerHTML = tasks.map((t, i) => `
+        <li class="flex items-center justify-between gap-2 rounded-2xl bg-black/25 px-4 py-2.5">
+          <button onclick="toggleTask(${i})" class="text-left flex-1 ${t.done ? 'line-through opacity-60' : ''}">
+            ${escapeHtml(t.text)}
+          </button>
+          <button onclick="removeTask(${i})" class="text-xs text-[var(--text-muted)]">×</button>
+        </li>
+      `).join('');
+    }
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const v = input.value.trim();
+      if (!v) return;
+      const tasks = loadList(STORAGE.tasks);
+      tasks.unshift({ text: v, done: false });
+      saveList(STORAGE.tasks, tasks);
+      input.value = '';
+      renderTasks();
+    }
+    function toggleTask(i) {
+      const tasks = loadList(STORAGE.tasks);
+      tasks[i].done = !tasks[i].done;
+      saveList(STORAGE.tasks, tasks);
+      renderTasks();
+    }
+    function removeTask(i) {
+      const tasks = loadList(STORAGE.tasks);
+      tasks.splice(i, 1);
+      saveList(STORAGE.tasks, tasks);
+      renderTasks();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // PIN
+    function openLock() {
+      if (!localStorage.getItem(STORAGE.pin)) return;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').textContent = '';
+      document.getElementById('lockScreen').classList.remove('hidden');
+    }
+    function unlockPin() {
+      const saved = localStorage.getItem(STORAGE.pin);
+      const val = document.getElementById('pinInput').value;
+      if (val === saved) {
+        document.getElementById('lockScreen').classList.add('hidden');
+      } else {
+        document.getElementById('pinError').textContent = 'Неверный PIN';
+      }
+    }
+    function savePin() {
+      const v = document.getElementById('newPinInput').value.trim();
+      if (v && !/^\d{4}$/.test(v)) {
+        document.getElementById('pinSavedMsg').textContent = 'Нужно 4 цифры';
+        return;
+      }
+      if (v) localStorage.setItem(STORAGE.pin, v);
+      else localStorage.removeItem(STORAGE.pin);
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('pinSavedMsg').textContent = v ? 'PIN сохранён' : 'PIN отключён';
+    }
+
+    // Шум океана (Web Audio API)
+    let audioCtx = null, noiseSource = null;
+    function toggleOcean() {
+      const btn = document.getElementById('oceanBtn');
+      if (noiseSource) {
+        noiseSource.stop();
+        noiseSource = null;
+        btn.textContent = 'Включить шум океана';
+        return;
+      }
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 2.2;
+      }
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.14;
+
+      noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = buffer;
+      noiseSource.loop = true;
+      noiseSource.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noiseSource.start();
+      btn.textContent = 'Выключить шум океана';
+    }
+
+    renderNotes();
+    renderTasks();
+    if (localStorage.getItem(STORAGE.pin)) openLock();
+  </script>
+</body>
+</html>
